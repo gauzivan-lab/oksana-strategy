@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оксана — Таблица рилсов</title>
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy2: #243A62;
+    --dark: #0D182E;
+    --gold: #C9A84C;
+    --gold2: #E8C46A;
+    --white: #FFFFFF;
+    --light: #F8F6F1;
+    --gray: #8A96A8;
+    --lgray: #E8ECF2;
+    --green: #2E7D4F;
+    --lgreen: #4AAA6A;
+    --red: #8A2A2A;
+    --lred: #E86060;
+    --blue: #1A5C9A;
+    --lblue: #4A8CC4;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Segoe UI', system-ui, sans-serif; background:var(--dark); color:var(--white); }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(13,24,46,0.97); border-bottom:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 2rem; height:52px; backdrop-filter:blur(10px);
+  }
+  .nav-logo { font-size:13px; font-weight:700; color:var(--gold); letter-spacing:2px; }
+  .nav-meta { font-size:11px; color:var(--gray); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 2rem 3rem;
+    max-width:1400px; margin:0 auto;
+  }
+  .hero-top { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
+  .hero-label { font-size:10px; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:.5rem; }
+  .hero-title { font-size:2rem; font-weight:900; }
+  .hero-sub { font-size:.9rem; color:var(--gray); margin-top:.4rem; }
+  .progress-bar { display:flex; gap:.5rem; align-items:center; }
+  .progress-item { text-align:center; }
+  .progress-num { font-size:1.6rem; font-weight:900; color:var(--gold); line-height:1; }
+  .progress-label { font-size:9px; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
+  .progress-div { width:1px; height:40px; background:rgba(201,168,76,.3); }
+
+  /* REEL CARD */
+  .reel-wrap { max-width:1400px; margin:0 auto; padding:0 2rem 4rem; }
+
+  .reel-card {
+    background:var(--navy); border-radius:16px;
+    margin-bottom:2.5rem; overflow:hidden;
+    border:1px solid rgba(201,168,76,.15);
+  }
+
+  /* Card header */
+  .card-header {
+    display:flex; align-items:center; gap:1.5rem;
+    padding:1.25rem 2rem; background:var(--dark);
+    border-bottom:1px solid rgba(201,168,76,.2);
+    flex-wrap:wrap;
+  }
+  .card-num {
+    font-size:2.2rem; font-weight:900; color:var(--gold);
+    line-height:1; min-width:50px;
+  }
+  .card-title { font-size:1.1rem; font-weight:800; flex:1; }
+  .card-meta { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .badge {
+    font-size:9px; font-weight:700; letter-spacing:1.5px;
+    padding:4px 10px; border-radius:4px; text-transform:uppercase;
+  }
+  .badge-reach  { background:rgba(201,168,76,.2); color:var(--gold); }
+  .badge-warm   { background:rgba(74,140,196,.2); color:var(--lblue); }
+  .badge-conv   { background:rgba(46,125,79,.2); color:var(--lgreen); }
+  .badge-pin    { background:rgba(201,168,76,.9); color:var(--dark); }
+  .badge-time   { background:rgba(255,255,255,.07); color:var(--gray); }
+  .card-status { margin-left:auto; }
+  .status-dot {
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-size:10px; font-weight:700; letter-spacing:1px;
+    padding:5px 12px; border-radius:20px; text-transform:uppercase;
+  }
+  .status-draft   { background:rgba(138,150,168,.15); color:var(--gray); border:1px solid rgba(138,150,168,.3); }
+  .status-ready   { background:rgba(201,168,76,.15); color:var(--gold); border:1px solid rgba(201,168,76,.3); }
+  .status-done    { background:rgba(46,125,79,.15); color:var(--lgreen); border:1px solid rgba(46,125,79,.3); }
+
+  /* Card body — 3 columns */
+  .card-body {
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+    gap:0;
+  }
+  @media(max-width:1024px) { .card-body { grid-template-columns:1fr; } }
+
+  .col {
+    padding:1.75rem 2rem;
+    border-right:1px solid rgba(255,255,255,.06);
+  }
+  .col:last-child { border-right:none; }
+
+  .col-label {
+    font-size:9px; letter-spacing:3px; color:var(--gold);
+    font-weight:700; text-transform:uppercase;
+    margin-bottom:1rem; display:flex; align-items:center; gap:.5rem;
+  }
+  .col-label-icon { font-size:14px; }
+
+  /* SCENARIO */
+  .scenario-text {
+    font-size:.88rem; line-height:1.85; color:var(--lgray);
+    white-space:pre-line;
+  }
+  .scenario-line { display:block; margin-bottom:.2rem; }
+  .scenario-pause {
+    display:block; height:.6rem;
+  }
+  .hook-line {
+    color:var(--gold2); font-weight:700; font-size:.92rem;
+  }
+  .cta-line {
+    color:var(--lgreen); font-style:italic;
+  }
+
+  /* DESCRIPTION */
+  .desc-hook {
+    background:rgba(201,168,76,.08); border-left:3px solid var(--gold);
+    padding:.75rem 1rem; border-radius:0 6px 6px 0;
+    font-size:.88rem; color:var(--white); font-style:italic;
+    margin-bottom:1rem; line-height:1.5;
+  }
+  .desc-body {
+    font-size:.85rem; color:var(--lgray); line-height:1.7;
+    margin-bottom:1rem; white-space:pre-line;
+  }
+  .hashtags {
+    display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.75rem;
+  }
+  .hashtag {
+    font-size:.78rem; color:var(--lblue); background:rgba(74,140,196,.1);
+    padding:3px 8px; border-radius:4px; font-weight:600;
+  }
+  .desc-cta {
+    font-size:.85rem; font-weight:700; color:var(--gold);
+    background:rgba(201,168,76,.1); padding:.6rem .9rem;
+    border-radius:6px; border:1px solid rgba(201,168,76,.2);
+  }
+
+  /* COVER TZ */
+  .cover-preview {
+    background:var(--dark); border-radius:10px;
+    aspect-ratio:9/16; max-height:280px;
+    display:flex; flex-direction:column;
+    justify-content:space-between; padding:1.25rem;
+    border:1px solid rgba(201,168,76,.2);
+    margin-bottom:1.25rem; position:relative; overflow:hidden;
+  }
+  .cover-preview::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.7) 100%);
+    pointer-events:none;
+  }
+  .cover-tag {
+    font-size:.6rem; letter-spacing:3px; color:var(--gold);
+    text-transform:uppercase; position:relative; z-index:1;
+  }
+  .cover-main-text {
+    position:relative; z-index:1;
+  }
+  .cover-main-text h3 {
+    font-size:1.05rem; font-weight:900; line-height:1.2;
+    text-transform:uppercase; margin-bottom:.4rem;
+  }
+  .cover-main-text p {
+    font-size:.65rem; color:var(--gray); letter-spacing:1px;
+  }
+  .cover-cta-badge {
+    position:relative; z-index:1;
+    display:inline-block; background:var(--gold); color:var(--dark);
+    font-size:.6rem; font-weight:800; letter-spacing:2px;
+    padding:4px 10px; border-radius:3px; text-transform:uppercase;
+  }
+
+  .tz-row { margin-bottom:.9rem; }
+  .tz-label {
+    font-size:9px; color:var(--gold); font-weight:700;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:.3rem;
+  }
+  .tz-value {
+    font-size:.85rem; color:var(--lgray); line-height:1.6;
+  }
+  .tz-colors { display:flex; gap:.5rem; margin-top:.3rem; }
+  .color-chip {
+    width:28px; height:28px; border-radius:5px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.55rem; font-weight:700;
+  }
+
+  /* ADD BUTTON */
+  .add-reel {
+    border:2px dashed rgba(201,168,76,.3); border-radius:16px;
+    padding:2.5rem; text-align:center; cursor:pointer;
+    transition:all .2s; margin-bottom:2rem;
+  }
+  .add-reel:hover { border-color:var(--gold); background:rgba(201,168,76,.05); }
+  .add-reel p { color:var(--gray); font-size:.9rem; }
+  .add-reel span { color:var(--gold); font-weight:700; font-size:1.1rem; }
+
+  footer { text-align:center; padding:2rem; color:var(--gray); font-size:.82rem; border-top:1px solid rgba(255,255,255,.05); }
+  footer strong { color:var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ОКСАНА · РИЛСЫ · ПРОИЗВОДСТВО</div>
+  <div class="nav-meta">Готово: 2 / 10 рилсов</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-label">Контент-производство · Июнь 2026</div>
+      <div class="hero-title">Таблица сценариев</div>
+      <div class="hero-sub">Сценарий · Описание к посту · ТЗ на обложку</div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-item">
+        <div class="progress-num">2</div>
+        <div class="progress-label">Готово</div>
+      </div>
+      <div class="progress-div"></div>
+      <div class="progress-item">
+        <div class="progress-num">0</div>
+        <div class="progress-label">В работе</div>
+      </div>
+      <div class="progress-div"></div>
+      <div class="progress-item">
+        <div class="progress-num">8</div>
+        <div class="progress-label">Осталось</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="reel-wrap">
+
+  <!-- ══════════════════════════════════════════════════════ РИЛС 01 -->
+  <div class="reel-card">
+    <div class="card-header">
+      <div class="card-num">01</div>
+      <div>
+        <div class="card-title">Знакомство с Оксаной — в закреп</div>
+      </div>
+      <div class="card-meta">
+        <span class="badge badge-pin">📌 Закреп</span>
+        <span class="badge badge-conv">Конверсия</span>
+        <span class="badge badge-time">⏱ 45–60 сек</span>
+      </div>
+      <div class="card-status">
+        <span class="status-dot status-ready">● Готов к съёмке</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <!-- СЦЕНАРИЙ -->
+      <div class="col">
+        <div class="col-label"><span class="col-label-icon">🎬</span> Сценарий</div>
+        <div class="scenario-text"><span class="hook-line">Most real estate agents in Dubai will tell you every project is the best investment. I used to investigate people for a living. I know when numbers don't add up.</span>
+<span class="scenario-pause"></span>
+My name is Oksana. I spent seven years as a tax inspector in Russia — auditing businesses, reviewing financial statements, finding what was hidden in the data. Then I moved to Dubai in 2016. Started in aviation. And in 2023 I moved into real estate — not to sell, but to analyse.
+<span class="scenario-pause"></span>
+Here's what I do differently from most agents in this market.
+<span class="scenario-pause"></span>
+I don't show you brochures. I build you a spreadsheet. I don't tell you a project is great. I show you the developer's track record, the DLD transaction history, the secondary market pricing, and the realistic exit strategy.
+<span class="scenario-pause"></span>
+Three things I focus on. Abu Dhabi — the most undersaturated premium market in the UAE right now. Off-plan from government-backed developers only — Aldar, Modon, Masdar. And investor portfolios starting from AED 2 million — structured like a financial analyst would build them, not like a salesperson.
+<span class="scenario-pause"></span>
+I've been in the UAE for ten years. I know this market the way a forensic accountant knows a balance sheet.
+<span class="scenario-pause"></span>
+If you're serious about investing here — not just browsing, not just dreaming — this page is for you.
+<span class="scenario-pause"></span>
+<span class="cta-line">DM me CHECKLIST and I'll send you 40 things every investor must verify before buying property in the UAE.
+<span class="scenario-pause"></span>
+No hype. No pressure. Just data.</span></div>
+      </div>
+
+      <!-- ОПИСАНИЕ -->
+      <div class="col">
+        <div class="col-label"><span class="col-label-icon">📝</span> Описание к посту</div>
+
+        <div class="desc-hook">"I used to investigate people for a living. Now I investigate real estate deals."</div>
+
+        <div class="desc-body">10 years in the UAE. 7 years as a tax inspector before that.
+
+I didn't come into real estate to sell. I came to analyse.
+
+→ Abu Dhabi's premium market
+→ Government-backed developers only
+→ Data-driven investor portfolios from AED 2M
+
+If you're tired of agents who say every project is "the best investment" — you're in the right place.</div>
+
+        <div class="hashtags">
+          <span class="hashtag">#AbuDhabiRealEstate</span>
+          <span class="hashtag">#DubaiProperty</span>
+          <span class="hashtag">#UAEInvestment</span>
+          <span class="hashtag">#OffPlanAbuDhabi</span>
+          <span class="hashtag">#AldarProperties</span>
+          <span class="hashtag">#PropertyInvestor</span>
+          <span class="hashtag">#DubaiInvestment</span>
+          <span class="hashtag">#RealEstateUAE</span>
+          <span class="hashtag">#InvestInUAE</span>
+        </div>
+
+        <div class="desc-cta">📩 DM «CHECKLIST» — получи 40 пунктов для проверки перед покупкой</div>
+      </div>
+
+      <!-- ТЗ НА ОБЛОЖКУ -->
+      <div class="col">
+        <div class="col-label"><span class="col-label-icon">🖼</span> ТЗ на обложку</div>
+
+        <div class="cover-preview" style="background:linear-gradient(160deg,#0D182E 0%,#1B2A4A 100%)">
+          <div class="cover-tag">@oksana.invest.ae</div>
+          <div class="cover-main-text">
+            <h3>I used to<br>investigate<br>people.<br><span style="color:var(--gold)">Now I do<br>deals.</span></h3>
+            <p>Abu Dhabi · Real Estate · Data</p>
+          </div>
+          <div class="cover-cta-badge">DM: CHECKLIST</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Текст на обложке</div>
+          <div class="tz-value">Строка 1: <strong>"I used to investigate people."</strong><br>Строка 2: <strong style="color:var(--gold)">"Now I do deals."</strong><br>Строка 3 (мелко): Abu Dhabi · Real Estate · Data</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Цвета</div>
+          <div class="tz-colors">
+            <div class="color-chip" style="background:#0D182E; color:#C9A84C; border:1px solid #C9A84C">BG</div>
+            <div class="color-chip" style="background:#C9A84C; color:#0D182E">ACC</div>
+            <div class="color-chip" style="background:#FFFFFF; color:#0D182E">TXT</div>
+          </div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Фон / Визуал</div>
+          <div class="tz-value">Тёмный градиент (Dark Navy → Navy). Аватар Оксаны слева, слегка затемнённый. Текст справа или по центру.</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Шрифт</div>
+          <div class="tz-value">Montserrat Black / Inter Black. Крупно, всё заглавными. «Now I do deals» — в золотом.</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Формат файла</div>
+          <div class="tz-value">1080×1920 px (9:16) · PNG · для Instagram Reels Cover</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Настроение</div>
+          <div class="tz-value">Уверенно. Профессионально. Интригующий контраст — "бывший следователь" + золото.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════ РИЛС 02 -->
+  <div class="reel-card">
+    <div class="card-header">
+      <div class="card-num">02</div>
+      <div>
+        <div class="card-title">Dubai gives you free money — шаттл в Абу-Даби</div>
+      </div>
+      <div class="card-meta">
+        <span class="badge badge-reach">🔥 Охват</span>
+        <span class="badge badge-time">⏱ 35–40 сек</span>
+        <span class="badge" style="background:rgba(255,165,0,.15);color:orange">📎 Реф: 400K</span>
+      </div>
+      <div class="card-status">
+        <span class="status-dot status-ready">● Готов к съёмке</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <!-- СЦЕНАРИЙ -->
+      <div class="col">
+        <div class="col-label"><span class="col-label-icon">🎬</span> Сценарий</div>
+        <div class="scenario-text"><span class="hook-line">Dubai gives you free money, just not in cash.</span>
+<span class="scenario-pause"></span>
+Here's a Dubai hack almost no one talks about.
+<span class="scenario-pause"></span>
+Every morning, there's a free shuttle from Dubai to Abu Dhabi. No booking, no tricks, no tickets. You just show up near Mall of the Emirates at 9 a.m., get on the bus — air-conditioned, Wi-Fi included — and return the same day at 6.35 p.m.
+<span class="scenario-pause"></span>
+Why would you go?
+<span class="scenario-pause"></span>
+Because Abu Dhabi has three must-see places.
+Sheikh Zayed Grand Mosque. Ferrari World Abu Dhabi. Louvre Abu Dhabi.
+<span class="scenario-pause"></span>
+Saving on transport means spending more on experiences.
+<span class="scenario-pause"></span>
+And while you're there — look around. Because the city you're visiting for free is the same city where smart investors are quietly buying property right now. Before the prices catch up with Dubai.
+<span class="scenario-pause"></span>
+Just don't be late. This bus waits for no one.
+<span class="cta-line">And neither does this market.
+<span class="scenario-pause"></span>
+Follow me if you want real UAE tips — life and investment — not tourist nonsense.</span></div>
+      </div>
+
+      <!-- ОПИСАНИЕ -->
+      <div class="col">
+        <div class="col-label"><span class="col-label-icon">📝</span> Описание к посту</div>
+
+        <div class="desc-hook">"Free shuttle from Dubai to Abu Dhabi. Every morning. No booking needed."</div>
+
+        <div class="desc-body">Most people don't know this exists.
+
+🚌 Free bus from Mall of the Emirates
+⏰ Departs 9:00 AM · Returns 6:35 PM
+❄️ Air-conditioned · Wi-Fi included
+
+3 reasons to go:
+→ Sheikh Zayed Grand Mosque
+→ Ferrari World Abu Dhabi
+→ Louvre Abu Dhabi
+
+Save on transport. Spend on experience.
+
+And while you're there — notice the skyline. This is the city where smart money is moving right now.</div>
+
+        <div class="hashtags">
+          <span class="hashtag">#DubaiTips</span>
+          <span class="hashtag">#DubaiHacks</span>
+          <span class="hashtag">#AbuDhabi</span>
+          <span class="hashtag">#DubaiLife</span>
+          <span class="hashtag">#ExpatDubai</span>
+          <span class="hashtag">#VisitAbuDhabi</span>
+          <span class="hashtag">#UAELife</span>
+          <span class="hashtag">#DubaiExpat</span>
+          <span class="hashtag">#MovingToDubai</span>
+          <span class="hashtag">#AbuDhabiRealEstate</span>
+        </div>
+
+        <div class="desc-cta">📩 DM «RELOCATE» — пришлю гайд по жизни в ОАЭ: районы, визы, лайфхаки</div>
+      </div>
+
+      <!-- ТЗ НА ОБЛОЖКУ -->
+      <div class="col">
+        <div class="col-label"><span class="col-label-icon">🖼</span> ТЗ на обложку</div>
+
+        <div class="cover-preview" style="background:linear-gradient(160deg,#1B2A4A 0%,#0D182E 100%)">
+          <div class="cover-tag">@oksana.invest.ae</div>
+          <div class="cover-main-text">
+            <h3>Free<br>shuttle<br>Dubai →<br><span style="color:var(--gold)">Abu Dhabi</span></h3>
+            <p>Every morning · No booking needed</p>
+          </div>
+          <div class="cover-cta-badge">DM: RELOCATE</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Текст на обложке</div>
+          <div class="tz-value">Строка 1: <strong>"Free shuttle"</strong><br>Строка 2: <strong>"Dubai →"</strong><br>Строка 3: <strong style="color:var(--gold)">"Abu Dhabi"</strong><br>Строка 4 (мелко): Every morning · No booking needed</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Цвета</div>
+          <div class="tz-colors">
+            <div class="color-chip" style="background:#1B2A4A; color:#C9A84C; border:1px solid #C9A84C">BG</div>
+            <div class="color-chip" style="background:#C9A84C; color:#0D182E">ACC</div>
+            <div class="color-chip" style="background:#FFFFFF; color:#0D182E">TXT</div>
+          </div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Фон / Визуал</div>
+          <div class="tz-value">Фото или рендер Sheikh Zayed Mosque или Abu Dhabi skyline — затемнённый, как фон. Текст поверх крупно. Или аватар Оксаны идёт / в движении.</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Шрифт</div>
+          <div class="tz-value">Montserrat Black. "Abu Dhabi" — в золотом, крупнее остальных строк. Стрелка → между Dubai и Abu Dhabi.</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Формат файла</div>
+          <div class="tz-value">1080×1920 px (9:16) · PNG · для Instagram Reels Cover</div>
+        </div>
+
+        <div class="tz-row">
+          <div class="tz-label">Настроение</div>
+          <div class="tz-value">Лёгкое, позитивное, лайфстайл. Не тяжёлое. Ощущение — инсайдерский совет от подруги.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ДОБАВИТЬ РИЛС -->
+  <div class="add-reel">
+    <span>+ Добавить рилс 03</span>
+    <p>Сценарии 03–10 добавляются по мере готовности</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>Проект <strong>Оксана Степанова</strong> · Таблица производства · <strong>Иван Гауз</strong> · 2026</p>
+</footer>
+
+</body>
+</html>
